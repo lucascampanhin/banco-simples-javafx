@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lucasbank.controllers.MainController">
+
+    <top>
+        <ToolBar>
+            <Label text="Pasta de dados:"/>
+            <Label fx:id="dataDirLabel" text=""/>
+            <Button text="Escolher..." onAction="#chooseDataDir"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="feedbackLabel" text=""/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <SplitPane>
+            <VBox spacing="8.0">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Label text="Contas"/>
+                <ListView fx:id="accountsList" prefWidth="400" prefHeight="500"/>
+            </VBox>
+
+            <VBox spacing="10.0">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <TitledPane text="Nova conta" expanded="true">
+                    <VBox spacing="6.0">
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+                        <TextField fx:id="ownerNameField" promptText="Nome do titular"/>
+                        <TextField fx:id="documentField" promptText="CPF"/>
+                        <Button text="Criar conta" onAction="#createAccount"/>
+                    </VBox>
+                </TitledPane>
+
+                <TitledPane text="Operações" expanded="true">
+                    <VBox spacing="6.0">
+                        <padding>
+                            <Insets top="10" right="10" bottom="10" left="10"/>
+                        </padding>
+                        <TextField fx:id="amountField" promptText="Valor (R$)"/>
+                        <HBox spacing="6.0">
+                            <Button text="Depositar" onAction="#deposit"/>
+                            <Button text="Sacar" onAction="#withdraw"/>
+                        </HBox>
+                        <Label text="Transferir para:"/>
+                        <ComboBox fx:id="transferTargetBox" prefWidth="300"/>
+                        <Button text="Transferir" onAction="#transfer"/>
+                    </VBox>
+                </TitledPane>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
